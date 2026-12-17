@@ -56,7 +56,7 @@ El sistema digital está descrito en **Verilog** (compilado en **Quartus** para 
 | **Controlador LED** | `led_driver.v` | Genera la señal serial del protocolo `WS2812B` (GRB, 50 MHz) para iluminar jugadas legales en verde y errores en rojo parpadeante. |
 | **Driver Bluetooth** | `bt_driver.v` / `UART.v` | Envía el estado completo del tablero (32 bytes en serie a 9600 baudios) hacia el módulo `HC-05` cada vez que cambia la memoria. |
 
-Para la interfaz gráfica del ajedrez que se recibia por bluetooth, se utilizó un código en Python que se encuentra en **NOMBRE DEL ARCHIVO DE PYTHON UWU**
+Para la interfaz gráfica del ajedrez que se recibia por bluetooth, se utilizó un código en Python que se encuentra en **smartchess_gui.py**
 
 #### Diagrama de Flujo de Señales
 
