@@ -64,7 +64,7 @@ IMAGEN DIAGRAMA DE FLUJO Y FSM DEL BLUETOOTH!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ## Hardware Utilizado
 
 * **FPGA:** Waveshare Cyclone IV `EP4CE6E22C8N`
-* **Sensores:** 64 × *Reed Switches* + 64 × Diodos `1N914` / `1N4148` + 8 × Resistencias `15 kΩ`
+* **Sensores:** 64 × *Reed Switches* + 64 × Diodos `1N5819` + 8 × Resistencias `15 kΩ`
 * **Iluminación:** 128 × LEDs RGB direccionables `WS2812B` + Buffer `74AHCT125` (2 leds por casilla)
 * **Comunicación:** Módulo Bluetooth `BK3231S`
 * **Energía:** Batería Li-Ion `18650`, cargador `TP4056` (USB-C), elevador *boost* `MT3608` con switch y salida para alimentar la FPGA
@@ -87,8 +87,7 @@ Durante el desarrollo del proyecto surgieron diversos inconvenientes tanto en ha
 
 ## Resultado Final
 
-Se cortaron los cables de las conexiones a los LEDs, debido a que estaban muy largos y no cabian los LEDs en el tablero por la altura y por lo anterior mencionado con el conversor lógico. Por lo que decidimos utilizar solamente la comunicación bluetooth y que este envíe la información a la interfaz gráfica de python. Sin embargo, al pasar a la interfaz, y sin los leds, no teníamos una buena retroalimentación de cuando el código se ponía en estado de error (ya sea por mal movimiento o lectura falsa de algún reed), por lo que decidimos remover los códigos de verificación de movimientos y de turno y los reemplazamos por dos códigos nuevos: **NOMBRES DE LOS ARCHIVOS DE LOS CODIGOS**
+Se cortaron los cables de las conexiones a los LEDs, debido a que estaban muy largos y no cabian los LEDs en el tablero por la altura y por lo anterior mencionado con el conversor lógico. Por lo que decidimos utilizar solamente la comunicación bluetooth y que este envíe la información a la interfaz gráfica de python. Sin embargo, al pasar a la interfaz, y sin los leds, no teníamos una buena retroalimentación de cuando el código se ponía en estado de error (ya sea por mal movimiento o lectura falsa de algún reed), por lo que decidimos remover los códigos de verificación de movimientos y de turno y los reemplazamos por dos códigos nuevos: `Registro.v` y `Smartchess.v`
+<img src="Imgs/Funciona26.gif" alt="Funcionamiento chess" width="600" />
+<img src="Imgs/3DR.jpeg" alt="ensamble final" width="600"/>
 
-> **Imágenes y videos sugeridos:!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!**
-> * Fotografía del tablero SmartChess completamente ensamblado (`docs/images/resultado_final.jpg`)
-> * Demostración en video o GIF de un movimiento legal, una captura y un error (`docs/images/demo.gif`)
