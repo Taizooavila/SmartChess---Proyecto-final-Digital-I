@@ -1,12 +1,12 @@
 # SmartChess---Proyecto-final-Digital-I
 
-**SmartChess** es un tablero de ajedrez inteligente desarrollado para la asignatura de **Electrónica Digital I (UNAL)**. La idea de este proyecto es detectar físicamente el movimiento de las piezas mediante una matriz de *reed switches* bajo las casillas, valida las reglas del ajedrez en tiempo real sobre una **FPGA Cyclone IV (EP4CE6)**, ilumina los movimientos legales y errores mediante LEDs direccionables **WS2812B** y transmite el estado completo del tablero vía **Bluetooth (HC-05)**.
+**SmartChess** es un tablero de ajedrez inteligente desarrollado para la asignatura de **Electrónica Digital I (UNAL)**. La idea de este proyecto es detectar físicamente el movimiento de las piezas mediante una matriz de *reed switches* bajo las casillas, valida las reglas del ajedrez en tiempo real sobre una **FPGA Cyclone IV (EP4CE6)**, ilumina los movimientos legales y errores mediante LEDs direccionables **WS2812B** y transmite el estado completo del tablero vía **Bluetooth (BK3231S)**.
 
 ## Tabla de Contenidos
 
 1. [Proceso de Desarrollo](#proceso-de-desarrollo)
    * [Diseño de la PCB](#1-diseño-de-la-pcb)
-   * [Modelo 3D del Tablero](#2-modelo-3d-del-tablero)
+   * [Modelo 3D del Tablero](#2-modelo-3d-del-tablero-y-piezas)
    * [Módulos del Código (Verilog)](#3-módulos-del-código-verilog)
 2. [Hardware Utilizado](#hardware-utilizado)
 3. [Errores y Soluciones](#errores-y-soluciones)
@@ -37,7 +37,7 @@ El diseño electrónico se realizó en **KiCad** como una placa de una sola cara
 ### 2. Modelo 3D del Tablero y piezas
 
 Se diseñó un tablero en OnShape de 28cm x 34cm en el que se pudiera insertar la pcb y se pudiera acceder fácilmente al interruptor, botón de reset, puerto micro usb de carga y se pudieran añadir unas arandelas de 1 cm de diametro a cada casilla para asegurar el posicionamiento correcto de las piezas.
-El diseño de las piezas fue descargado de [Thingiverse](https://www.printables.com/model/1723282-twisted-elegance-chess-set-premium-sculptural-3d-p).
+El diseño de las piezas fue descargado de [Printables](https://www.printables.com/model/1723282-twisted-elegance-chess-set-premium-sculptural-3d-p).
 
 **Modelo 3D, vista superior:**
 
@@ -62,9 +62,9 @@ El sistema digital está descrito en **Verilog** (compilado en **Quartus** para 
 | **FSM de Turnos** | `turn_fsm.v` | Controla el flujo del juego (`ESPERANDO`, `VERIFICAR_FICHA`, `FICHA_LEVANTADA`, `CAPTURA`, `VALIDANDO_MOVIMIENTO`, `ACTUALIZAR_TABLERO`, `ERROR`). |
 | **Memoria** | `Memoria.v` | Almacena el estado de las 64 casillas (4 bits por casilla: color + tipo = 256 bits) y ejecuta la lectura/escritura síncrona. |
 | **Generador de Movimientos** | `Move_gen.v` | Precalcula casillas ocupadas y enemigas e instancia en paralelo las reglas de cada pieza. |
-| **Piezas** | `Pawn.v`, `Horse.v`, `Alfil.v`, `Torre.v`, `Rey.v` | Lógica combinacional de movimientos legales para cada pieza (la **Dama** se obtiene con `MovT | MovA`). |
+| **Piezas** | `Pawn.v`, `Horse.v`, `Alfil.v`, `Torre.v`, `Rey.v` | Lógica combinacional de movimientos legales para cada pieza (la **Dama** se obtiene con `MovT \| MovA`). |
 | **Controlador LED** | `led_driver.v` | Genera la señal serial del protocolo `WS2812B` (GRB, 50 MHz) para iluminar jugadas legales en verde y errores en rojo parpadeante. |
-| **Driver Bluetooth** | `bt_driver.v` / `UART.v` | Envía el estado completo del tablero (32 bytes en serie a 9600 baudios) hacia el módulo `HC-05` cada vez que cambia la memoria. |
+| **Driver Bluetooth** | `bt_driver.v` / `UART.v` | Envía el estado completo del tablero (32 bytes en serie a 9600 baudios) hacia el módulo `BK3231S` cada vez que cambia la memoria. |
 
 Para la interfaz gráfica del ajedrez que se recibia por bluetooth, se utilizó un código en Python que se encuentra en **smartchess_gui.py**
 
