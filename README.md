@@ -55,7 +55,7 @@ El sistema digital está descrito en **Verilog** (compilado en **Quartus** para 
 
 | Módulo | Archivo | Descripción |
 | :--- | :--- | :--- |
-| **Top-Level** | `SmartChess.v` | Interconecta todos los subsistemas y sincroniza el botón físico de reset con 2 flip-flops. |
+| **Top-Level** | `SmartChessold.v` | Interconecta todos los subsistemas y sincroniza el botón físico de reset con 2 flip-flops. |
 | **Escáner de Matriz** | `LecTablero.v` | Realiza el barrido de las 8 filas cada `100 µs` (0.8 ms por tablero completo) con sincronización de 2 etapas para las columnas. |
 | **Antirrebote** | `Filtro.v` | *Debouncer* de 64 bits basado en registros de desplazamiento de 4 muestras cada `5 ms` (~20 ms de filtrado). |
 | **Codificador** | `encoder.v` | Detecta flancos de cambio (`Change`), si la pieza fue levantada o colocada (`lift`) y su índice (`0..63`). |
