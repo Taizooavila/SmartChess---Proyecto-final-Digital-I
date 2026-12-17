@@ -76,7 +76,7 @@ Para la interfaz gráfica del ajedrez que se recibia por bluetooth, se utilizó 
 
 **FSM del Bluetooth (transmisor UART):**
 
-<img src="Imgs/Diagrama_BT.jpeg" alt="FSM del transmisor UART, tabla de transición de estados y ecuaciones" width="700" />
+<img src="Imgs/Diagrama BT.jpeg" alt="FSM del transmisor UART, tabla de transición de estados y ecuaciones" width="700" />
 
 ## Hardware Utilizado
 
