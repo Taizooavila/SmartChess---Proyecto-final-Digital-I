@@ -107,5 +107,5 @@ Durante el desarrollo del proyecto surgieron diversos inconvenientes tanto en ha
 Se cortaron los cables de las conexiones a los LEDs, debido a que estaban muy largos y no cabian los LEDs en el tablero por la altura y por lo anterior mencionado con el conversor lógico. Por lo que decidimos utilizar solamente la comunicación bluetooth y que este envíe la información a la interfaz gráfica de python. Sin embargo, al pasar a la interfaz, y sin los leds, no teníamos una buena retroalimentación de cuando el código se ponía en estado de error (ya sea por mal movimiento o lectura falsa de algún reed), por lo que decidimos remover los códigos de verificación de movimientos y de turno y los reemplazamos por dos códigos nuevos: `Registro.v` y `Smartchess.v`
 <img src="Imgs/Funciona26.gif" alt="Funcionamiento chess" width="600" />
 <img src="Imgs/3DR.jpeg" alt="ensamble final" width="600"/>
-<img src="Imgs/PCC.jpeg" alt="Tablero junto a la interfaz gráfica en el computador" width="600" />
+
 
