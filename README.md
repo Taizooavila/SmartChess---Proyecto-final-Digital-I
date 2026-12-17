@@ -11,7 +11,6 @@
 2. [Hardware Utilizado](#hardware-utilizado)
 3. [Errores y Soluciones](#errores-y-soluciones)
 4. [Resultado Final](#resultado-final)
-5. [Autores](#autores)
 
 ## Proceso de Desarrollo
 
