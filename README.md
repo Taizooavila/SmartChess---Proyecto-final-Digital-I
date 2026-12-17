@@ -22,19 +22,30 @@ El diseño electrónico se realizó en **KiCad** como una placa de una sola cara
 * **Adaptación de Nivel y LEDs:** Buffer `74AHCT125` para convertir la señal lógica de 3.3 V de la FPGA a 5 V para las 8 secciones de tira `WS2812B`. Incluye capacitor de desacoplo cerámico (`0.1 µF`) y de reserva (`100 µF`).
 * **Alimentación:** Batería `18650` (3.7 V) gestionada por un cargador/protección `TP4056` y un elevador *boost* `MT3608` regulado a `+5 V`.
 
-> **Imágenes sugeridas:!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!**
-> * Esquemático completo (`docs/images/esquematico.png`)
-> * Vista de la PCB en KiCad y vista 3D (`docs/images/pcb_layout.png`)
-> * PCB física ensamblada (`docs/images/pcb_fisica.jpg`)
+**Esquemático completo:**
+
+<img src="Imgs/KCW.jpeg" alt="Esquemático completo en KiCad" width="800" />
+
+**Vista de la PCB en KiCad:**
+
+<img src="Imgs/KCB.jpeg" alt="Diseño de la PCB en KiCad" width="600" />
+
+**PCB física ensamblada:**
+
+<img src="Imgs/PCB.jpeg" alt="PCB física ensamblada con las tiras LED conectadas" width="350" />
 
 ### 2. Modelo 3D del Tablero y piezas
 
 Se diseñó un tablero en OnShape de 28cm x 34cm en el que se pudiera insertar la pcb y se pudiera acceder fácilmente al interruptor, botón de reset, puerto micro usb de carga y se pudieran añadir unas arandelas de 1 cm de diametro a cada casilla para asegurar el posicionamiento correcto de las piezas.
 El diseño de las piezas fue descargado de [Thingiverse](https://www.printables.com/model/1723282-twisted-elegance-chess-set-premium-sculptural-3d-p).
 
-> **Imágenes sugeridas:!!!!!!!!!!!!!!!!!!!!!!!!!**
-> * Render del modelo 3D y despiece (`docs/images/modelo_3d.png`)
-> * Carcasa impresa / cortada antes del montaje (`docs/images/carcasa.jpg`)
+**Modelo 3D, vista superior:**
+
+<img src="Imgs/3DA.jpeg" alt="Modelo 3D del tablero, vista superior" width="600" />
+
+**Modelo 3D, vista inferior:**
+
+<img src="Imgs/3DU.jpeg" alt="Modelo 3D del tablero, vista inferior" width="600" />
 
 ### 3. Módulos del Código (Verilog)
 
@@ -59,7 +70,13 @@ Para la interfaz gráfica del ajedrez que se recibia por bluetooth, se utilizó 
 
 #### Diagrama de Flujo de Señales
 
-IMAGEN DIAGRAMA DE FLUJO Y FSM DEL BLUETOOTH!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+**Diagrama general del sistema (versión completa, con validación de movimientos y LEDs):**
+
+<img src="Imgs/Flujogeneral.jpeg" alt="Diagrama general de módulos y señales" width="800" />
+
+**FSM del Bluetooth (transmisor UART):**
+
+<img src="Imgs/Diagrama_BT.jpeg" alt="FSM del transmisor UART, tabla de transición de estados y ecuaciones" width="700" />
 
 ## Hardware Utilizado
 
@@ -90,4 +107,5 @@ Durante el desarrollo del proyecto surgieron diversos inconvenientes tanto en ha
 Se cortaron los cables de las conexiones a los LEDs, debido a que estaban muy largos y no cabian los LEDs en el tablero por la altura y por lo anterior mencionado con el conversor lógico. Por lo que decidimos utilizar solamente la comunicación bluetooth y que este envíe la información a la interfaz gráfica de python. Sin embargo, al pasar a la interfaz, y sin los leds, no teníamos una buena retroalimentación de cuando el código se ponía en estado de error (ya sea por mal movimiento o lectura falsa de algún reed), por lo que decidimos remover los códigos de verificación de movimientos y de turno y los reemplazamos por dos códigos nuevos: `Registro.v` y `Smartchess.v`
 <img src="Imgs/Funciona26.gif" alt="Funcionamiento chess" width="600" />
 <img src="Imgs/3DR.jpeg" alt="ensamble final" width="600"/>
+<img src="Imgs/PCC.jpeg" alt="Tablero junto a la interfaz gráfica en el computador" width="600" />
 
